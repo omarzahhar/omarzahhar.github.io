@@ -1,0 +1,2078 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="Omar Zahhar, ingénieur en informatique orienté Data et IA. Stage alterné dès janvier 2027 à Lyon et dans sa métropole. Formation, expériences et projets.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Omar ZAHHAR — Ingénieur Data & IA">
+  <meta property="og:description" content="Portfolio d’Omar Zahhar. Projets data, développement backend et recherche d’un stage alterné à Lyon dès janvier 2027.">
+  <title>Omar ZAHHAR — Data & IA | Stage alterné à Lyon</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #071426;
+      --panel: #10283b;
+      --glass: rgba(10, 30, 47, .91);
+      --header-bg: rgba(6, 20, 35, .93);
+      --text: #f3f8fc;
+      --muted: #bed0dc;
+      --mint: #55e2b1;
+      --sky: #a3d9ff;
+      --line: #46647a;
+      --ink: #06271e;
+      --deep: #061421;
+      --purple: #dfbdff;
+      --yellow: #ffe5a7;
+      --radius: 18px;
+      --header-height: 72px;
+      --panorama: url("./lyon-background.jpg");
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + 18px); }
+    body {
+      margin: 0; color: var(--text); background-color: var(--bg);
+      font: 1rem/1.65 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      isolation: isolate;
+    }
+    body.modal-open { overflow: hidden; }
+    [hidden] { display: none !important; }
+    .page-background {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(90deg, rgba(4,16,30,.91) 0%, rgba(6,23,40,.74) 44%, rgba(7,26,44,.46) 100%),
+        var(--panorama);
+      background-size: cover; background-position: center, center 55%; background-repeat: no-repeat;
+    }
+    a { color: var(--sky); text-underline-offset: .22em; }
+    button, input, textarea { font: inherit; }
+    button, summary { cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--sky); outline-offset: 4px; }
+    ::selection { color: var(--ink); background: var(--mint); }
+    h1, h2, h3, h4, p, figure { margin: 0; }
+    h1, h2, h3, h4 { line-height: 1.18; text-wrap: balance; }
+    h1, h2 { letter-spacing: -.05em; }
+    h2 { font-size: clamp(2rem,4.8vw,3.6rem); margin-bottom: 1.3rem; }
+    h3 { font-size: clamp(1.18rem,2.1vw,1.55rem); }
+    h4 { font-size: 1.13rem; }
+    p { max-width: 70ch; }
+    .wrap { width: min(1160px,91%); margin-inline: auto; }
+    .section { padding-block: clamp(3.2rem,7vw,5.8rem); border-top: 1px solid rgba(162,202,229,.28); }
+    .sub { margin-top: 2.6rem; }
+    .sub > h3 { margin-bottom: .9rem; }
+    .muted { color: var(--muted); }
+    .lead { font-size: 1.12rem; color: #e1edf5; }
+    .eyebrow, .badge, .tag, .date, pre { font-family: ui-monospace,SFMono-Regular,Consolas,monospace; }
+    .eyebrow {
+      color: var(--mint); font-size: .82rem; font-weight: 750; letter-spacing: .09em;
+      text-transform: uppercase; margin-bottom: .65rem;
+    }
+    .badge {
+      display: inline-block; padding: .34rem .8rem; border-radius: 40px; background: var(--mint);
+      color: var(--ink); font-size: .78rem; font-weight: 800; letter-spacing: .035em; text-transform: uppercase;
+    }
+    .row, .tags, .actions { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
+    .actions { margin-top: 1.1rem; }
+    .tag {
+      display: inline-flex; align-items: center; gap: .45rem; padding: .28rem .7rem;
+      border: 1px solid var(--line); border-radius: 40px; background: rgba(5,20,32,.4);
+      color: var(--sky); font-size: .86rem; transition: transform .2s,border-color .2s;
+    }
+    .tag:hover { transform: translateY(-2px); border-color: var(--sky); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,255px),1fr)); gap: 1rem; }
+    .card {
+      min-width: 0; padding: clamp(1.05rem,2.5vw,1.55rem); border: 1px solid var(--line);
+      border-radius: var(--radius); background: var(--glass); box-shadow: 0 8px 28px rgba(2,12,22,.14);
+      transition: transform .24s,border-color .24s,box-shadow .24s;
+    }
+    .card > * + *, .stack > * + * { margin-top: .8rem; }
+    .vertical { display: flex; flex-direction: column; align-items: flex-start; }
+    .vertical .card-foot { margin-top: auto; padding-top: 1rem; }
+    @media (hover: hover) {
+      .card:hover {
+        transform: perspective(1000px) translateY(-3px) rotateX(.5deg);
+        border-color: var(--mint); box-shadow: 0 12px 32px rgba(25,119,104,.2);
+      }
+    }
+
+    /* Boutons et navigation */
+    .btn {
+      position: relative; isolation: isolate; overflow: hidden; display: inline-flex;
+      align-items: center; justify-content: center; gap: .45rem; min-height: 44px;
+      padding: .58rem .95rem; border: 1px solid var(--line); border-radius: 10px;
+      color: var(--text); background: var(--panel); font-weight: 650; line-height: 1.3;
+      text-decoration: none; transition: transform .2s,border-color .2s;
+    }
+    .btn.primary, .btn[aria-pressed="true"] { background: var(--mint); color: var(--ink); border-color: var(--mint); }
+    .btn:hover { transform: translateY(-2px); border-color: var(--mint); }
+    .btn::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(105deg,transparent 25%,#ffffff29 50%,transparent 75%);
+      transform: translateX(-125%);
+    }
+    .btn:hover::before { transform: translateX(125%); transition: transform .5s; }
+    .btn:active { transform: scale(.97); }
+    .btn:disabled { opacity: .65; cursor: wait; }
+    .cv-btn { color: var(--sky); }
+    .skip { position: fixed; top: -6rem; left: .75rem; z-index: 30; }
+    .skip:focus { top: .6rem; }
+    header {
+      position: fixed; inset: 0 0 auto; z-index: 10; border-bottom: 1px solid var(--line);
+      background: var(--header-bg);
+    }
+    header.scrolled { backdrop-filter: blur(14px); }
+    #progress {
+      position: absolute; inset: 0 0 auto; height: 3px; transform: scaleX(0);
+      transform-origin: left; background: var(--mint);
+    }
+    .bar { min-height: var(--header-height); display: flex; align-items: center; gap: .55rem; }
+    .brand {
+      display: inline-flex; align-items: center; gap: .55rem; margin-right: auto;
+      color: var(--text); white-space: nowrap; text-decoration: none;
+    }
+    .brand b {
+      display: grid; place-items: center; width: 42px; height: 42px; color: var(--mint);
+      border: 1px solid var(--mint); border-radius: 12px; letter-spacing: -.08em;
+    }
+    .brand small { font-family: ui-monospace,monospace; }
+    #nav {
+      display: none; position: absolute; top: 100%; inset-inline: 0; padding: .6rem 4.5%;
+      border-bottom: 1px solid var(--line); background: var(--bg);
+    }
+    #nav.open { display: grid; }
+    #nav a { padding: .5rem; color: var(--muted); text-decoration: none; }
+    #nav a[aria-current] { color: var(--mint); text-decoration: underline; text-decoration-thickness: 2px; }
+    @media (min-width: 1000px) {
+      #burger { display: none; }
+      #nav, #nav.open { display: flex; position: static; padding: 0; border: 0; background: none; }
+    }
+    @media (max-width: 400px) {
+      .bar { width: 97%; gap: .3rem; }
+      .bar .btn { padding-inline: .55rem; font-size: .86rem; }
+      .brand { gap: .28rem; }
+    }
+    main { padding-top: var(--header-height); }
+    #top { position: fixed; bottom: 1rem; right: 1rem; z-index: 6; }
+
+    /* Accueil */
+    .hero {
+      display: grid; align-content: center; min-height: calc(100svh - var(--header-height));
+      padding-block: clamp(3rem,8vw,7rem);
+    }
+    .hero-layout { display: grid; align-items: center; gap: 2rem; }
+    .hero h1 { font-size: clamp(3rem,7.8vw,6.8rem); line-height: .99; margin: 1rem 0 .65rem; }
+    .hero h1 span { display: inline-block; animation: appear .55s both; }
+    .hero h1 span + span { animation-delay: .12s; }
+    .role { font-size: clamp(1.35rem,3vw,2.1rem); color: var(--sky); font-weight: 650; }
+    .hero .lead { max-width: 53ch; margin-top: .9rem; }
+    .portrait {
+      width: clamp(180px,22vw,285px); aspect-ratio: 4 / 5; margin: 0; overflow: hidden;
+      border: 2px solid rgba(133,238,210,.95); border-radius: 46% 46% 22px 22px;
+      background: transparent; box-shadow: 0 12px 36px rgba(2,12,22,.22);
+    }
+    .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+    .scroll-link { display: inline-block; margin-top: 2rem; color: #e0eff5; }
+    #selection { padding-block: 2rem 3.6rem; }
+    .stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .65rem; margin-bottom: 2.5rem; }
+    .stat { padding: clamp(.7rem,2vw,1.35rem); }
+    .stat strong { display: block; color: var(--mint); font-size: clamp(2rem,5vw,3.3rem); }
+    .stat span { color: var(--muted); font-size: .92rem; }
+    .cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; }
+
+    /* Parcours et compétences */
+    .timeline { position: relative; padding-left: 1.5rem; margin-top: 1rem; }
+    .timeline::before, .timeline::after {
+      content: ""; position: absolute; top: 0; bottom: 0; left: .29rem; width: 2px; background: var(--line);
+    }
+    .timeline::after { background: var(--mint); transform-origin: top; transform: scaleY(var(--fill,0)); }
+    .event { position: relative; display: grid; gap: .4rem; margin-bottom: 1.15rem; }
+    .event::before {
+      content: ""; position: absolute; left: -1.5rem; top: 1rem; z-index: 1;
+      width: 11px; height: 11px; border-radius: 50%; background: var(--line);
+    }
+    .event.reached::before { background: var(--mint); }
+    .date { color: var(--sky); font-size: .88rem; }
+    details.card { padding: .95rem 1.1rem; }
+    summary { display: flex; justify-content: space-between; gap: .6rem; list-style: none; font-weight: 700; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--mint); }
+    details[open] summary::after { content: "−"; }
+    details[open] .detail { animation: appear .22s both; }
+    .event-cv { margin-top: .5rem; }
+    .tech-icon { width: 25px; height: 25px; flex: none; }
+    #skills { grid-template-columns: minmax(0,1fr); grid-auto-rows: 1fr; gap: .5rem; }
+    #skills .skill-card {
+      display: grid; grid-template-columns: minmax(0,1fr); align-content: center;
+      gap: .4rem; padding: .65rem .85rem;
+    }
+    #skills h3 { margin: 0; font-size: 1.02rem; line-height: 1.25; }
+    #skills .tags { margin: 0; gap: .3rem; }
+    #skills .tag { gap: .3rem; padding: .14rem .48rem; font-size: .8rem; }
+    #skills .tech-icon { width: 18px; height: 18px; }
+    @media (min-width: 760px) {
+      #skills .skill-card { grid-template-columns: minmax(12rem,26%) minmax(0,1fr); align-items: center; column-gap: 1rem; }
+    }
+
+    /* Contact et études de cas */
+    label { display: block; margin-top: .75rem; font-weight: 650; }
+    input, textarea {
+      width: 100%; padding: .72rem .85rem; border: 1px solid var(--line);
+      border-radius: 9px; color: var(--text); background: var(--deep);
+    }
+    textarea { min-height: 8rem; resize: vertical; }
+    #search { max-width: 32rem; display: block; margin: .3rem 0 1rem; }
+    #count { min-height: 1.6rem; margin-block: .65rem; }
+    .columns, .foot { display: grid; gap: 1.2rem; }
+    .contact-links, .foot-links { display: grid; align-content: start; justify-items: start; gap: .65rem; }
+    .contact-links a { overflow-wrap: anywhere; }
+    .status { color: var(--sky); margin-top: .8rem; }
+    footer { padding: 2.3rem 0 1.3rem; border-top: 1px solid var(--line); background: rgba(6,21,35,.80); }
+    .copyright { margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); }
+    dialog {
+      position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none;
+      margin: 0; padding: clamp(.65rem,3vw,2.3rem); border: 0; background: transparent;
+      color: var(--text); overscroll-behavior: contain;
+    }
+    dialog::backdrop { background: #030c18cc; backdrop-filter: blur(5px); }
+    .sheet {
+      width: min(920px,100%); min-height: 90%; margin: auto; padding: clamp(1rem,4vw,2.5rem);
+      border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg);
+    }
+    dialog[open] .sheet { animation: appear .22s both; }
+    .modal-bar { justify-content: space-between; margin-bottom: 1rem; }
+    .facts { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,145px),1fr)); gap: .65rem; }
+    .fact, .node { padding: .65rem .85rem; border-radius: 9px; background: var(--panel); }
+    .fact small { display: block; color: var(--sky); }
+    .node { border-left: 3px solid var(--mint); }
+    .avad-steps { display: grid; grid-template-columns: 1fr auto 1fr auto 1.4fr; align-items: center; gap: .4rem; }
+    .avad-steps .node { min-width: 0; overflow-wrap: anywhere; }
+    @media (max-width: 480px) {
+      .avad-steps { display: flex; overflow-x: auto; }
+      .avad-steps .node { flex: 0 0 65%; }
+    }
+    .case-part { margin-top: 1.4rem; }
+    .case-part h3 { margin-bottom: .5rem; }
+    .enter { animation: appear .35s both; animation-delay: var(--delay,0ms); }
+    .leave { animation: disappear .14s both; }
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(9px) scale(.99); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes disappear { to { opacity: 0; transform: translateY(5px); } }
+
+    @media (min-width: 760px) {
+      .hero-layout { grid-template-columns: 1.2fr .8fr; }
+      .portrait { justify-self: center; }
+      .event { grid-template-columns: 10rem 1fr; }
+      .date { padding-top: .8rem; }
+      .columns { grid-template-columns: 1.15fr .85fr; align-items: start; }
+      .foot { grid-template-columns: 1.4fr 1fr .8fr; }
+    }
+    @media (max-width: 759px) {
+      .hero { min-height: 0; padding-block: 2.7rem; }
+      .hero-layout { gap: 1.45rem; }
+      .portrait { width: clamp(150px,42vw,205px); }
+      .page-background {
+        background-image: linear-gradient(180deg,rgba(5,20,34,.83),rgba(5,20,34,.71) 54%,rgba(5,20,34,.52)),var(--panorama);
+        background-position: center,68% center;
+      }
+    }
+
+    /* Galerie des études de cas */
+    .case-gallery, #image-lightbox {
+      --gallery-mint: #3ddba8;
+      --gallery-sky: #5aa9f0;
+    }
+    .gallery-window {
+      overflow: hidden; border-radius: 15px; border: 1px solid #3ddba84d;
+      background: var(--deep); box-shadow: 0 0 25px #3ddba814;
+    }
+    .gallery-bar {
+      display: flex; align-items: center; gap: 6px; height: 30px;
+      padding-inline: 12px; background: #0b1d2d; border-bottom: 1px solid #294459;
+    }
+    .gallery-bar i { width: 7px; height: 7px; border-radius: 50%; background: #425e71; }
+    .gallery-bar i:nth-child(2) { background: var(--gallery-sky); }
+    .gallery-bar i:last-child { background: var(--gallery-mint); }
+    .gallery-screen {
+      position: relative; display: block; width: 100%; padding: 0; border: 0;
+      aspect-ratio: 16 / 9; overflow: hidden; background: var(--deep);
+      color: var(--text); touch-action: pan-y pinch-zoom; cursor: zoom-in;
+    }
+    .gallery-screen:focus-visible { outline-offset: -4px; }
+    .gallery-slide {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      opacity: 0; transform: translateX(1.5%); pointer-events: none;
+      transition: opacity .42s ease, transform .42s ease;
+    }
+    .gallery-slide.is-active { opacity: 1; transform: translateX(0); z-index: 1; }
+    .gallery-slide img, .gallery-thumb img, #lightbox-image img {
+      display: block; width: 100%; height: 100%; object-fit: contain;
+    }
+    .gallery-slide img { transform: scale(var(--gallery-zoom,1)); }
+    .gallery-caption { margin: .65rem 0 .35rem; color: var(--text); font-weight: 650; }
+    .gallery-caption.is-new, .gallery-demo-text.is-new { animation: gallery-text-in .3s both; }
+    @keyframes gallery-text-in {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .gallery-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+    .gallery-control {
+      display: inline-grid; place-items: center; min-width: 40px; min-height: 40px;
+      border: 1px solid var(--line); border-radius: 9px; color: var(--text);
+      background: var(--panel); font: inherit;
+    }
+    .gallery-control:hover, .gallery-control:focus-visible { border-color: var(--gallery-sky); }
+    .gallery-dots { display: flex; align-items: center; gap: 3px; margin-right: auto; }
+    .gallery-dot {
+      display: grid; place-items: center; width: clamp(24px,6vw,38px); height: 40px;
+      padding: 0 2px; border: none; background: transparent;
+    }
+    .gallery-track {
+      display: block; width: 100%; height: 6px; overflow: hidden;
+      background: #30495b; border-radius: 99px;
+    }
+    .gallery-fill {
+      display: block; width: 100%; height: 100%; background: var(--gallery-mint);
+      transform: scaleX(0); transform-origin: left;
+    }
+    .gallery-dot[aria-current="true"] .gallery-track { outline: 1px solid var(--gallery-mint); }
+    .gallery-thumbs {
+      display: grid; grid-template-columns: repeat(var(--thumb-count),minmax(0,1fr));
+      gap: clamp(4px,1vw,9px); margin: .65rem 0 .4rem;
+    }
+    .gallery-thumb {
+      display: grid; place-items: center; min-width: 0; padding: 0; overflow: hidden;
+      aspect-ratio: 16 / 10; border: 1px solid var(--line); border-radius: 8px;
+      background: var(--deep); color: var(--muted);
+    }
+    .gallery-thumb[aria-current="true"] { border: 2px solid var(--gallery-mint); }
+    .gallery-thumbs.is-revealed .gallery-thumb {
+      animation: gallery-text-in .36s both; animation-delay: var(--thumb-delay);
+    }
+    .gallery-note { display: block; color: var(--muted); }
+    .gallery-fallback {
+      display: grid; place-items: center; width: 100%; height: 100%;
+      padding: .8rem; text-align: center; color: var(--text);
+      background: radial-gradient(ellipse at center,#173c46,var(--deep) 80%);
+    }
+    .gallery-thumb .gallery-fallback {
+      display: block; align-content: center; overflow: hidden; padding: .2rem;
+      font-size: clamp(.52rem,1.3vw,.75rem); line-height: 1.15;
+    }
+    #image-lightbox {
+      width: 100%; height: 100dvh; padding: min(3vw,1.5rem); background: transparent;
+    }
+    #image-lightbox[open] { display: grid; place-items: center; }
+    #image-lightbox::backdrop { background: #020b15ec; }
+    #image-lightbox[open]::backdrop { animation: lightbox-fade .2s both; }
+    #image-lightbox[open] .lightbox-panel { animation: lightbox-in .2s both; }
+    #image-lightbox.is-closing .lightbox-panel { animation: lightbox-in .16s reverse both; }
+    #image-lightbox.is-closing::backdrop { animation: lightbox-fade .16s reverse both; }
+    @keyframes lightbox-fade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes lightbox-in {
+      from { opacity: 0; transform: scale(.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .lightbox-panel {
+      width: min(1240px,100%); max-height: 96dvh; overflow: auto; margin: auto;
+      padding: .75rem; border: 1px solid #3ddba855; border-radius: 15px;
+      background: var(--bg); box-shadow: 0 0 32px #3ddba818;
+    }
+    #lightbox-image {
+      display: grid; place-items: center; height: min(72dvh,800px);
+      overflow: hidden; background: var(--deep); touch-action: pan-y pinch-zoom;
+    }
+    .lightbox-tools {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: .5rem; margin-bottom: .55rem;
+    }
+    #lightbox-caption { margin-top: .5rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important; animation-delay: 0s !important;
+        animation-iteration-count: 1 !important; transition-duration: .01ms !important;
+      }
+      .gallery-slide, .gallery-slide img { transform: none !important; }
+      .gallery-caption, .gallery-demo-text, .gallery-thumb,
+      #image-lightbox .lightbox-panel, #image-lightbox::backdrop { animation: none !important; }
+    }
+/* Galerie des certifications */
+#certs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+#certs .cert-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #36576c;
+  border-radius: 12px;
+  background: #102536;
+}
+
+#certs .cert-preview {
+  display: block;
+  height: 115px;
+  padding: 6px;
+  box-sizing: border-box;
+  background: #f3f5f6;
+  cursor: zoom-in;
+}
+
+#certs .cert-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#certs .cert-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 12px;
+}
+
+#certs .cert-content h4 {
+  margin: 0;
+  color: #f2f7fb;
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+#certs .cert-content p {
+  margin: 0;
+  color: #b9cad5;
+  font-size: 0.85rem;
+}
+
+#certs .cert-verify {
+  margin-top: auto;
+  padding-top: 6px;
+  color: #55dfb2;
+  font-size: 0.85rem;
+  text-underline-offset: 3px;
+}
+
+#certs .cert-card:hover,
+#certs .cert-card:focus-within {
+  border-color: #55dfb2;
+}
+
+#certs .cert-preview:focus-visible {
+  outline: 3px solid #138768;
+  outline-offset: -3px;
+}
+
+/* Tablette */
+@media (max-width: 800px) {
+  #certs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Téléphone */
+@media (max-width: 480px) {
+  #certs {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Fenêtre d’agrandissement du certificat */
+#cert-dialog {
+  width: fit-content;
+  max-width: 94vw;
+  max-height: 94dvh;
+  box-sizing: border-box;
+  margin: auto;
+  padding: 12px;
+  border: 1px solid #36576c;
+  border-radius: 14px;
+  background: #102536;
+  color: #f2f7fb;
+}
+
+#cert-dialog::backdrop {
+  background: rgb(4 13 23 / 88%);
+}
+
+#cert-dialog .cert-dialog-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+#cert-dialog h2 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+#cert-dialog button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #547285;
+  border-radius: 8px;
+  background: #183247;
+  color: white;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+#cert-dialog-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 77dvh;
+  margin: auto;
+  object-fit: contain;
+}
+/* Fond uni pour les cartes de projets */
+article.card.vertical {
+  background: #102536 !important;
+}
+
+article.card.vertical::before,
+article.card.vertical::after {
+  background-image: none !important;
+}
+  </style>
+</head>
+<body>
+  <div class="page-background" aria-hidden="true"></div>
+  <a class="btn primary skip" href="#accueil" data-i="skip">Aller au contenu</a>
+
+  <header>
+    <div id="progress" aria-hidden="true"></div>
+    <div class="wrap bar">
+      <a class="brand" href="#accueil"><b>OZ</b><small data-i="brand">Data · IA</small></a>
+      <nav id="nav" aria-label="Navigation"></nav>
+      <a class="btn primary" href="#contact" data-i="stage">Stage 2027</a>
+      <button class="btn" id="language" type="button">EN</button>
+      <button class="btn" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section id="accueil" aria-labelledby="name-title">
+      <div class="hero"><div class="wrap">
+        <div class="hero-layout">
+          <div>
+            <span class="badge" data-i="available">Stage alterné dès janvier 2027</span>
+            <h1 id="name-title"><span>Omar</span> <span>ZAHHAR</span></h1>
+            <p class="role" data-i="role">Ingénieur Data & IA</p>
+            <p class="lead" data-i="lead"></p>
+            <div class="actions">
+              <a class="btn primary" href="#projets" data-i="see">Voir mes projets</a>
+              <a class="btn" href="./CV-Omar-ZAHHAR.pdf" data-cv download data-i="download">Télécharger mon CV</a>
+              <a class="btn" href="https://www.linkedin.com/in/omar-zahhar/" data-linkedin target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="btn" href="https://github.com/omarzahhar" data-github target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </div>
+          <figure class="portrait" id="portrait" aria-hidden="true"></figure>
+        </div>
+        <a class="scroll-link" href="#selection" data-i="discover">Découvrir mes réalisations ↓</a>
+      </div></div>
+      <div class="wrap" id="selection">
+        <div id="stats" class="stats"></div>
+        <h2 data-i="selected">Projets de stage</h2>
+        <div id="featured" class="cards"></div>
+        <div class="card cta"><h3 data-i="cta"></h3><a class="btn" href="#contact" data-i="talk"></a></div>
+      </div>
+    </section>
+
+    <section id="apropos" class="section"><div class="wrap">
+      <p class="eyebrow" data-i="about"></p><h2 data-i="hello"></h2>
+      <div class="stack">
+        <p class="lead" data-i="bio1"></p><p data-i="bio2"></p>
+        <div class="actions">
+          <a class="btn" href="#formation" data-i="journey"></a>
+          <a class="btn" href="#contact" data-i="talk"></a>
+        </div>
+      </div>
+      <div class="sub" id="formation"><h3 data-i="education"></h3><div class="cards" id="schools"></div></div>
+      <div class="sub">
+        <p class="eyebrow" data-i="experience"></p><h3 data-i="story"></h3>
+        <p class="muted" data-i="hint"></p><div class="timeline" id="timeline"></div>
+      </div>
+      <div class="sub"><h3>Certifications</h3><div id="certs" class="cert-grid"></div></div>
+      <div class="sub"><h3 data-i="languages"></h3><p data-i="spoken"></p></div>
+    </div></section>
+
+    <section id="projets" class="section"><div class="wrap">
+      <h2 data-i="projects"></h2>
+      <label for="search" data-i="search"></label><input id="search" type="search">
+      <div id="filters" class="row" role="group"></div>
+      <p id="count" class="muted" role="status"></p><div id="grid" class="cards"></div>
+    </div></section>
+
+    <section id="competences" class="section"><div class="wrap">
+      <h2 data-i="skills"></h2><div id="skills" class="cards"></div>
+      <div id="skills-cv" class="actions"></div>
+    </div></section>
+
+    <section id="contact" class="section"><div class="wrap">
+      <h2 data-i="talk"></h2><p class="lead" data-i="contactLead"></p>
+      <div class="columns" style="margin-top:1.3rem">
+        <form id="form" class="card" method="post">
+          <label for="sender" data-i="name"></label>
+          <input id="sender" name="name" autocomplete="name" required maxlength="120">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required maxlength="254">
+          <label for="company" data-i="company"></label>
+          <input id="company" name="company" autocomplete="organization" maxlength="160">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required maxlength="5000"></textarea>
+          <div class="actions"><button id="send" class="btn primary" type="submit"></button></div>
+          <p id="status" class="status" role="status"></p>
+        </form>
+        <aside class="card contact-links">
+          <h3 data-i="direct"></h3><p>Lyon, France</p>
+          <a data-email></a><a data-linkedin>LinkedIn</a><a data-github>GitHub</a>
+          <a class="btn primary" data-mail data-i="write"></a>
+        </aside>
+      </div>
+    </div></section>
+  </main>
+
+  <footer><div class="wrap">
+    <div class="foot">
+      <div class="stack">
+        <a href="#accueil" class="brand"><b>OZ</b><small>Omar ZAHHAR</small></a>
+        <p data-i="foot"></p><a data-email></a>
+      </div>
+      <div><h3>Navigation</h3><div class="foot-links" id="footnav"></div></div>
+      <div><h3 data-i="elsewhere"></h3><div class="foot-links">
+        <a data-linkedin>LinkedIn</a><a data-github>GitHub</a>
+        <a data-cv target="_blank" rel="noopener" data-i="cv"></a>
+      </div></div>
+    </div>
+    <p class="copyright">© Omar ZAHHAR · <span data-i="handmade"></span></p>
+  </div></footer>
+
+  <a id="top" class="btn" href="#accueil" aria-label="Retour en haut" hidden>↑</a>
+
+  <dialog id="modal" aria-labelledby="case-title"><article class="sheet">
+    <div class="row modal-bar">
+      <span class="badge" id="case-status"></span>
+      <button id="close" type="button" class="btn" data-i="close" autofocus></button>
+    </div>
+    <div id="case-body"></div>
+    <div class="actions">
+      <button type="button" class="btn" id="prev" data-i="prev"></button>
+      <button type="button" class="btn" id="next" data-i="next"></button>
+    </div>
+  </article></dialog>
+
+  <dialog id="image-lightbox" aria-labelledby="lightbox-caption">
+    <figure class="lightbox-panel">
+      <div class="lightbox-tools">
+        <div class="row">
+          <button type="button" class="gallery-control" id="lightbox-prev">←</button>
+          <button type="button" class="gallery-control" id="lightbox-next">→</button>
+        </div>
+        <button type="button" class="btn" id="lightbox-close" data-i="close" autofocus></button>
+      </div>
+      <div id="lightbox-image"></div>
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </dialog>
+
+  <noscript>
+    Active JavaScript pour afficher les projets interactifs.
+    Contact : <a href="mailto:zahhar.omar1@gmail.com">zahhar.omar1@gmail.com</a>.
+  </noscript>
+
+  <script>
+    "use strict";
+
+    const config = {
+      email: "zahhar.omar1@gmail.com",
+      linkedin: "https://www.linkedin.com/in/omar-zahhar/",
+      github: "https://github.com/omarzahhar",
+      cv: "./CV-Omar-ZAHHAR.pdf",
+      photo: "./omar.jpeg",
+      formspree: ""
+    };
+
+    const copy = {
+      skip: ["Aller au contenu","Skip to content"],
+      brand: ["Data · IA","Data · AI"],
+      home: ["Accueil","Home"], about: ["À propos","About"],
+      projects: ["Projets","Projects"], skills: ["Compétences","Skills"],
+      contact: ["Contact","Contact"], stage: ["Stage 2027","Internship 2027"],
+      available: ["Stage alterné dès janvier 2027· 2 mois minimum","Internship starting January 2027"],
+      role: ["Ingénieur Data & IA","Data & AI Engineer"],
+    lead: [
+  "Ingénieur en informatique, je me spécialise en intelligence artificielle et en science des données à l’EPSI Lyon. Chez OCP, j’ai développé en Python un assistant qui permet aux équipes techniques de poser une question et de retrouver le passage du manuel qui justifie la réponse. Je prépare aujourd’hui une certification Databricks pour approfondir mes compétences en traitement des données et en machine learning.",
+  "I’m a computer engineer specialising in artificial intelligence and data science at EPSI Lyon. At OCP, I developed a Python assistant that helps technical teams ask questions and find the passage in the manual that supports each answer. I’m currently preparing for a Databricks certification to deepen my skills in data processing and machine learning."
+],
+      see: ["Voir mes projets","Explore my projects"],
+      download: ["Télécharger mon CV","Download my CV"], cv: ["Voir mon CV","View my CV"],
+      discover: ["Découvrir mes réalisations ↓","Explore my work ↓"],
+    selected: ["Projets de stage", "Internship projects"],  
+      cta: ["Un stage alterné en Data & IA à Lyon ?","A data or AI internship in Lyon?"],
+      talk: ["Parlons-en","Let’s talk"],
+      hello: ["Bonjour, je suis Omar","Hello, I’m Omar"],
+     bio1: [
+  "J’ai 24 ans et je suis ingénieur en informatique et réseaux, diplômé de l’EMSI Rabat. Je poursuis ma formation en intelligence artificielle et en science des données à l’EPSI Lyon.",
+  "I’m 24 and hold an engineering degree in Computer Science and Networks from EMSI Rabat. I’m currently studying artificial intelligence and data science at EPSI Lyon."
+],
+      bio2: [
+        "J’aime suivre une donnée depuis sa source jusqu’à son utilisation. Sur AVAD, j’ai travaillé sur l’extraction des feuilles Excel en Python, la recherche documentaire et la restitution des réponses dans Angular. Je souhaite approfondir la construction de pipelines au sein d’une équipe data.",
+        "I enjoy following data from its source to the person using it. On AVAD, I worked on Python extraction from Excel, document retrieval and answer delivery in Angular. I want to deepen my pipeline development skills within a data team."
+      ],
+      journey: ["Voir mon parcours","Explore my background"], education: ["Formation","Education"],
+      experience: ["Expérience professionnelle","Work experience"],
+      story: ["Du développement backend à l’IA documentaire","From backend development to document AI"],
+      hint: ["Ouvre une expérience pour découvrir mes missions.","Open an experience to explore my work."],
+      languages: ["Langues","Languages"],
+      spoken: ["Français : langue maternelle · Anglais : niveau intermédiaire","French: native language · English: intermediate"],
+      search: ["Rechercher un projet ou une technologie","Search projects or technologies"],
+      all: ["Tous","All"], gen: ["IA générative","Generative AI"],
+      data: ["Data & ML","Data & ML"], back: ["Backend","Backend"],
+      vision: ["Vision par ordinateur","Computer vision"],
+      filter: ["Filtrer les projets","Filter projects"],
+      empty: ["Aucun projet ne correspond à ta recherche.","No projects match your search."],
+      study: ["Voir l’étude de cas","Read case study"],
+      result: ["Résultat","Outcome"], problem: ["Problème","Problem"],
+      solution: ["Solution","Solution"], architecture: ["Architecture générique","Generic architecture"],
+      contributions: ["Mes contributions","My contributions"], metrics: ["Résultats chiffrés","Measured results"],
+      learning: ["Ce que j’ai appris","What I learned"],
+      links: ["Liens","Links"],
+      myRole: ["Rôle","Role"], period: ["Période","Period"], context: ["Contexte","Context"],
+      confidential: ["Projet confidentiel","Confidential project"],
+      steps: ["Comment AVAD répond","How AVAD answers"], limits: ["Limites et perspectives","Limitations and outlook"],
+      close: ["Fermer","Close"], prev: ["Projet précédent","Previous project"], next: ["Projet suivant","Next project"],
+      contactLead: [
+        "Disponible dès janvier 2027 pour un stage alterné à Lyon et dans sa métropole, avec une semaine à l’école et deux semaines en entreprise.",
+        "Available from January 2027 for an internship in the Lyon metropolitan area, alternating one week at school with two weeks at the company."
+      ],
+      name: ["Nom","Name"], company: ["Entreprise (facultatif)","Company (optional)"],
+      direct: ["Coordonnées","Contact details"], write: ["Écrire par email","Email me"],
+      prepare: ["Préparer mon email","Prepare my email"], send: ["Envoyer le message","Send message"],
+      mailHint: ["Ce bouton prépare un brouillon dans ta messagerie.","This button prepares a draft in your email app."],
+      draft: ["Termine l’envoi dans ta messagerie.","Finish sending in your email app."],
+      pending: ["Envoi en cours…","Sending…"], done: ["Merci, ton message a été envoyé.","Thank you, your message was sent."],
+      error: ["L’envoi a échoué. Réessaie ou utilise le lien email.","Delivery failed. Try again or use the email link."],
+      foot: ["Ingénieur Data & IA · Stage alterné à Lyon dès janvier 2027.","Data & AI engineer · Seeking an internship in Lyon from January 2027."],
+      elsewhere: ["Ailleurs","Elsewhere"],
+      top: ["Retour en haut","Back to top"],
+      gallery: ["Galerie d’images","Image gallery"],
+      guided: ["Démo guidée","Guided demo"],
+      imagePrev: ["Image précédente","Previous image"],
+      imageNext: ["Image suivante","Next image"],
+      enlarge: ["Agrandir l’image","Enlarge image"],
+      pause: ["Mettre le défilement en pause","Pause slideshow"],
+      resume: ["Reprendre le défilement","Resume slideshow"],
+      galleryNote: ["Captures de l'application avec données de démonstration.","Application screenshots with demonstration data."]
+    };
+
+    const education = [
+      {
+        date: ["2026 – en cours","2026 – present"],
+        title: ["Master IA & Data Sciences","AI & Data Science master’s programme"],
+        body: ["EPSI Lyon · Première année en cours.","EPSI Lyon · First year in progress."]
+      },
+      {
+        date: ["2023 – 2026","2023 – 2026"],
+        title: ["Ingénieur d’État en Informatique et Réseaux","State Engineering Degree in Computer Science and Networks"],
+        body: ["EMSI Rabat · Option MIAGE. Diplôme obtenu en 2026.","EMSI Rabat · MIAGE track. Graduated in 2026."]
+      },
+      {
+        date: ["2021 – 2023","2021 – 2023"],
+        title: ["Cycle préparatoire intégré","Integrated preparatory programme"],
+        body: ["EMSI Rabat · Préparation au cycle ingénieur.","EMSI Rabat · Preparation for the engineering programme."]
+      }
+    ];
+
+    const jobs = [
+      {
+        id: "yaaz", date: ["Juil. – sept. 2024","Jul – Sep 2024"],
+        title: ["Stage backend · YAAZ Company","Backend internship · YAAZ Company"],
+        details: [
+          ["Participation à la maintenance et à l’amélioration d’une plateforme interne de fidélité client.","Helped maintain and improve an internal customer loyalty platform."],
+          ["Découverte du développement backend avec Java EE et Spring Boot.","Gained hands-on experience with Java EE and Spring Boot."],
+          ["Contribution à l’intégration de notifications et aux mises à jour de données.","Contributed to notifications and data updates."],
+          ["Réalisation de tests unitaires simples et correction de bugs sous la supervision de l’équipe technique.","Wrote basic unit tests and fixed bugs under the technical team’s supervision."]
+        ],
+        tags: ["Java EE","Spring Boot"]
+      },
+     {
+  id: "tgr",
+  date: ["Juil. – sept. 2025", "Jul – Sep 2025"],
+  title: [
+    "Trésorerie Générale du Royaume · Portail de gestion des stages",
+    "General Treasury of Morocco · Internship management portal"
+  ],
+  details: [
+    [
+      "Conception UML du parcours de stage, de la candidature à l’affectation, puis au suivi des livrables et à l’évaluation.",
+      "Modelled the internship workflow in UML, from application and assignment to deliverable tracking and evaluation."
+    ],
+    [
+      "Développement d’API REST avec Spring Boot et JPA pour enregistrer les candidatures et suivre les stages dans MySQL.",
+      "Built REST APIs with Spring Boot and JPA to store applications and track internships in MySQL."
+    ],
+    [
+      "Gestion des accès avec Spring Security et JWT selon le rôle de chaque utilisateur : candidat, stagiaire, superviseur ou responsable.",
+      "Implemented role-based access with Spring Security and JWT for candidates, interns, supervisors and managers."
+    ]
+  ],
+  tags: ["Java", "Spring Boot", "Spring Security", "JWT", "MySQL", "UML"]
+},
+      {
+  id: "ocp",
+  date: ["Mars – juil. 2026", "Mar – Jul 2026"],
+  title: [
+    "Stage de fin d’études · OCP Group · Assistant documentaire RAG",
+    "Final-year internship · OCP Group · RAG document assistant"
+  ],
+  details: [
+    [
+      "Développement d’AVAD, un assistant RAG local qui retrouve les passages pertinents de la documentation industrielle de Jorf Lasfar et les cite à l’appui de ses réponses.",
+      "Developed AVAD, a local RAG assistant that retrieves relevant passages from industrial documentation at Jorf Lasfar and cites them to support its answers."
+    ],
+    [
+      "Extraction en Python de données issues de classeurs Excel multi-feuilles, structuration en JSON et découpage en passages pour l’indexation.",
+      "Used Python to extract data from multi-sheet Excel workbooks, structure it as JSON and split it into passages for indexing."
+    ],
+    [
+      "Mise en œuvre d’une recherche hybride combinant BM25 pour les termes techniques et FAISS pour la similarité de sens. Mistral 7B, exécuté localement avec Ollama, génère la réponse à partir des passages retrouvés.",
+      "Implemented hybrid retrieval using BM25 for technical terms and FAISS for semantic similarity. Mistral 7B, running locally with Ollama, generates answers from the retrieved passages."
+    ],
+    [
+      "Intégration du service RAG, exposé via FastAPI, à l’application Spring Boot et Angular.",
+      "Integrated the RAG service into the Spring Boot and Angular application through FastAPI."
+    ]
+  ],
+  tags: ["Python", "RAG hybride", "BM25", "FAISS", "Mistral 7B", "FastAPI"]
+}
+    ];
+
+const certifications = [
+  {
+    title: "Data Management Essential Training",
+    issuer: "LinkedIn Learning",
+    date: ["Novembre 2026", "November 2026"],
+    image: "images/certifications/data-management.png"
+  },
+  {
+    title: "Machine Learning with Python: Build Real-World ML Models",
+    issuer: "IBM · Coursera",
+    date: ["Décembre 2025", "December 2025"],
+    image: "images/certifications/machine-learning.png",
+    verify: "https://coursera.org/verify/LD1PPPO1QWM9"
+  },
+  {
+    title: "Python for Everybody",
+    issuer: "University of Michigan",
+    image: "images/certifications/python-for-everybody.png",
+    verify: "https://coursera.org/share/5c1e47a66f2647c802955e106c5e9a43"
+  },
+  {
+    title: "Introduction to Git and GitHub",
+    issuer: "Google · Coursera",
+    date: ["Avril 2025", "April 2025"],
+    image: "images/certifications/git-github.png",
+    verify: "https://www.coursera.org/account/accomplishments/verify/8XKVDBID795M"
+  },
+  {
+    title: "Scrum Master Certified",
+    issuer: "LearnQuest",
+    image: "images/certifications/scrum-master.png",
+    verify: "https://coursera.org/share/25ef3176f040ce891b376ee5fa57078d"
+  }
+];
+    const projectData = [
+      {
+        id: "avad", groups: ["gen","data","back"],
+        title: ["AVAD · Assistant virtuel d'aide à la décision (RAG 100 % local)","AVAD · Virtual decision support assistant (100% local RAG)"],
+        status: ["Prototype de stage","Internship prototype"],
+        intro: ["Interroger des procédures techniques depuis une application web.","Query technical procedures from a web application."],
+        tags: ["Python","RAG","FAISS","BM25","FastAPI"],
+        stack: "Python · LangChain · Mistral 7B · FAISS/BM25 · FastAPI · Spring Boot · Angular",
+        role: ["Conception et intégration de bout en bout","End-to-end design and integration"],
+        date: jobs[2].date, context: ["OCP Group · Jorf Lasfar","OCP Group · Jorf Lasfar"],
+        problem: ["Retrouver une information technique dans des procédures réparties sur plusieurs feuilles Excel.","Locate technical information in procedures spread across several Excel sheets."],
+        solution: ["Structurer les données en JSON puis combiner recherche lexicale et vectorielle avant la génération locale.","Structure the data as JSON and combine lexical and vector retrieval before local generation."],
+        flow: ["Excel","JSON","BM25 / FAISS","Mistral 7B","FastAPI / Web"],
+        contributions: [
+          ["Pipeline ETL Python : extraction PDF et Excel, structuration en JSON métier, segmentation et indexation","Python ETL pipeline: PDF and Excel extraction, domain JSON structuring, chunking and indexing"],
+          ["Recherche hybride BM25 + FAISS, reclassement par cross-encoder et seuils de confiance (refus des questions hors périmètre)","Hybrid BM25 + FAISS retrieval, cross-encoder reranking and confidence thresholds to decline out-of-scope questions"],
+          ["Intégration du service FastAPI à une application Spring Boot (JWT, rôles) / Angular / MySQL","FastAPI service integration with a Spring Boot (JWT, roles) / Angular / MySQL application"],
+          ["Modes chat et avatar vocal, espace d'administration avec traçabilité des échanges","Chat and voice avatar modes, administration area with conversation tracing"]
+        ],
+        outcome: ["Un assistant local intégré à l’application Spring Boot / Angular.","A local assistant integrated into the Spring Boot / Angular application."],
+        learned: ["Adapter la structure des passages aux besoins de la recherche et définir les échanges entre l’API et l’interface.","Designing passages for retrieval and defining the interface between the API and the web application."],
+        metrics: [
+          [["≈ 83 % / 78 %","≈ 83% / 78%"],["bon document retrouvé, moteurs Manuel / Terrain","correct document retrieved, Manual / Field engines"]],
+          [["≈ 90 %","≈ 90%"],["réponses fidèles aux sources, moteur Terrain","source-faithful answers, Field engine"]],
+          [["≈ 100 %","≈ 100%"],["questions hors périmètre refusées","out-of-scope questions declined"]],
+          [["0,5–1,5 s","0.5–1.5 s"],["recherche documentaire","document retrieval"]]
+        ],
+        note: ["Mesuré sur un jeu de validation interne de taille restreinte.","Measured on a small internal validation set."],
+        steps: [
+          ["Question en français","Question in French"],
+          ["Recherche hybride + reclassement","Hybrid retrieval + reranking"],
+          ["Réponse citant ses sources, ou refus explicite si hors périmètre","Answer with sources, or explicit refusal if out of scope"]
+        ],
+        limits: [
+          "La synthèse du moteur Terrain prend de 25 à 90 s sur processeur (exécution locale imposée par la confidentialité des données). Un serveur GPU est la piste d'amélioration identifiée.",
+          "The Field engine takes 25 to 90 s to synthesise an answer on CPU (local execution is required for data confidentiality). A GPU server is the identified improvement."
+        ],
+        repo: "", demo: ""
+      },
+      {
+        id: "auth", groups: ["back"],
+        title: ["TGR · Application de gestion des stages","TGR · Internship management application"],
+        status: ["Projet de stage","Internship project"],
+        intro: [
+          "Plateforme web qui gère tout le cycle d'un stage : offre, candidature, affectation, suivi et validation des livrables, avec 6 rôles différenciés. Backend Spring Boot, développé en binôme.",
+          "Web platform covering the full internship cycle: offer, application, assignment, monitoring and deliverable approval, with six distinct roles. Spring Boot backend developed in a pair."
+        ],
+        tags: ["Java","Spring Boot","Spring Security","MySQL","JPA","Scrum"],
+        stack: "Java · Spring Boot · Spring Security · MySQL · JPA · Scrum",
+        role: ["Backend et conception UML","Backend and UML design"],
+        date: ["Juil. – sept. 2025","Jul. – Sep. 2025"],
+        context: ["Trésorerie Générale du Royaume · Rabat","Trésorerie Générale du Royaume · Rabat"],
+        problem: ["Le suivi des stages reposait sur un système existant limité : candidatures, affectations et livrables étaient difficiles à centraliser et à tracer.","The existing system made internship applications, assignments and deliverables difficult to centralise and track."],
+        solution: ["Une application web unifiée avec une base de données unique, 6 rôles aux accès différenciés, des notifications et des tableaux de bord.","A unified web application with one database, six roles with distinct permissions, notifications and dashboards."],
+        contributions: [
+          ["Conception fonctionnelle (cas d'utilisation, scénarios, maquettes)","Functional design (use cases, scenarios, mock-ups)"],
+          ["Backend Spring Boot : authentification, rôles, sujets, livrables, évaluations","Spring Boot backend: authentication, roles, topics, deliverables and assessments"],
+          ["Persistance MySQL / JPA et exposition des API","MySQL / JPA persistence and API exposure"],
+          ["Méthode Agile : 6 sprints, revues de sprint, documentation technique","Agile delivery: six sprints, sprint reviews and technical documentation"]
+        ],
+        metrics: [
+          [["6 sprints","6 sprints"],["livrés en 2 mois","delivered in 2 months"]],
+          [["6 rôles","6 roles"],["accès différenciés","distinct permissions"]],
+          [["4 étapes","4 stages"],["candidature → affectation → suivi → validation","application → assignment → monitoring → approval"]]
+        ],
+        repo: "", demo: ""
+      },
+      {
+        id: "loyalty", confidential: true, groups: ["back"],
+        title: ["YAAZ · Fidélité client","YAAZ · Customer loyalty"],
+        status: ["Projet de stage","Internship project"], intro: jobs[0].details[0],
+        tags: jobs[0].tags, stack: "Java EE · Spring Boot",
+        role: ["Stagiaire backend","Backend intern"], date: jobs[0].date, context: ["YAAZ Company","YAAZ Company"],
+        problem: ["Maintenir la plateforme interne de fidélité et faire évoluer des fonctionnalités simples.","Maintain the internal loyalty platform and improve individual features."],
+        solution: jobs[0].details[2], flow: ["Java EE / Spring Boot","Notifications"], work: jobs[0].details[3],
+        outcome: ["Contribution aux notifications, aux mises à jour de données et aux corrections de bugs.","Contributions to notifications, data updates and bug fixes."],
+        learned: ["Prendre en main une application existante et vérifier une modification avec des tests unitaires.","Working with an existing application and checking changes with unit tests."],
+        metrics: null, repo: "", demo: ""
+      },
+      {
+        id: "urban", hidden: true, groups: ["vision","data"],
+        title: ["Détection et suivi d’objets urbains","Urban object detection and tracking"],
+        status: ["Académique · à réaliser","Academic · planned"],
+        intro: ["Projet prévu : analyser une vidéo urbaine avec YOLOv8 et OpenCV.","Planned project: analyse an urban video with YOLOv8 and OpenCV."],
+        tags: ["YOLOv8","OpenCV"], stack: "YOLOv8 · OpenCV",
+        role: null, date: null, context: ["Sujet académique","Academic topic"],
+        problem: ["Identifier des objets dans des scènes urbaines et étudier leur déplacement.","Identify objects in urban scenes and study their movement."],
+        solution: ["Approche envisagée : détecter les objets image par image, puis évaluer leur suivi.","Planned approach: detect objects frame by frame, then evaluate tracking."],
+        flow: ["Vidéo / Video","OpenCV","YOLOv8"], work: null, outcome: null, learned: null,
+        metrics: null, repo: "", demo: ""
+      },
+ 
+{
+  "id": "retail",
+  "groups": [
+    "data"
+  ],
+  "title": [
+    "Databricks · Commandes et ventes par ville",
+    "Databricks · Orders and sales by city"
+  ],
+  "status": [
+    "Projet personnel",
+    "Personal project"
+  ],
+  "intro": [
+    "Transformer trois fichiers CSV en un tableau de bord des commandes et des ventes à Casablanca, Rabat et Fès.",
+    "Turn three CSV files into an orders and sales dashboard for Casablanca, Rabat and Fès."
+  ],
+  "tags": [
+    "Databricks",
+    "PySpark",
+    "SQL",
+    "Delta Lake"
+  ],
+  "stack": "PySpark · SQL · Delta Lake · Unity Catalog · Lakeflow Jobs",
+  "role": null,
+  "date": null,
+  "context": [
+    "Jeu de données retail d’exemple",
+    "Sample retail dataset"
+  ],
+  "problem": [
+    "Un identifiant de vente répété fausse les totaux par ville.",
+    "A repeated sale ID distorts city totals."
+  ],
+  "solution": [
+    "Joindre les transactions aux clients, détecter les doublons et agréger les montants avant d’actualiser le tableau de bord.",
+    "Join transactions to customers, detect duplicates and aggregate amounts before refreshing the dashboard."
+  ],
+  "flow": [
+    "CSV",
+    "PySpark",
+    "Delta Lake",
+    "Dashboard"
+  ],
+  "outcome": [
+    "Sur les données d’exemple, 7 lignes de ventes donnent 6 ventes distinctes pour un montant total de 1 520.",
+    "On the sample data, 7 sales rows yield 6 distinct sales totalling 1,520."
+  ],
+  "repo": "https://github.com/omarzahhar/databricks-retail-pipeline",
+  "demo": ""
+}
+    ];
+
+    const projectOrder = ["avad", "retail", "loyalty", "auth", "school"];
+const visibleProjects = projectData.filter(project => !project.hidden);
+
+const projects = [
+  ...projectOrder
+    .map(id => visibleProjects.find(project => project.id === id))
+    .filter(Boolean),
+  ...visibleProjects.filter(project => !projectOrder.includes(project.id))
+];
+    const studies = projects.filter(project => !project.confidential);
+
+    /* Les clés correspondent aux identifiants des projets ; "auth" est la carte TGR. */
+    const galleries = {
+      retail: [
+  {
+    "src": "images/databricks/dashboard.png",
+    "caption": [
+      "Commandes et ventes par ville",
+      "Orders and sales by city"
+    ],
+    "alt": [
+      "Commandes et ventes par ville",
+      "Orders and sales by city"
+    ],
+    "step": [
+      "Commandes et ventes par ville",
+      "Orders and sales by city"
+    ]
+  },
+  {
+    "src": "images/databricks/pipeline-sans-doublons.png",
+    "caption": [
+      "Exécution du pipeline sans doublons",
+      "Pipeline run without duplicates"
+    ],
+    "alt": [
+      "Exécution du pipeline sans doublons",
+      "Pipeline run without duplicates"
+    ],
+    "step": [
+      "Exécution du pipeline sans doublons",
+      "Pipeline run without duplicates"
+    ]
+  }
+],
+      avad: [
+  {
+    src: "images/avad/01-reponse-sourcee.png",
+    caption: [
+      "Une réponse accompagnée de sa source",
+      "An answer with its source"
+    ],
+    alt: [
+      "Conversation dans AVAD montrant une question technique, la réponse de l’assistant et sa référence documentaire.",
+      "AVAD conversation showing a technical question, the assistant’s answer and its document reference."
+    ],
+    step: [
+      "L’utilisateur pose une question et peut vérifier la réponse dans la documentation.",
+      "The user asks a question and can check the answer against the documentation."
+    ]
+  },
+  {
+    src: "images/avad/02-architecture-rag.png",
+    caption: [
+      "Architecture du système RAG",
+      "RAG system architecture"
+    ],
+    alt: [
+      "Schéma de l’architecture qui relie la documentation technique au moteur de réponse d’AVAD.",
+      "Architecture diagram connecting the technical documentation to AVAD’s answer engine."
+    ],
+    step: [
+      "Le schéma montre comment AVAD prépare les documents, retrouve les passages pertinents et génère une réponse.",
+      "The diagram shows how AVAD prepares documents, retrieves relevant passages and generates an answer."
+    ]
+  },
+  {
+    src: "images/avad/Manuel et Terrain.png",
+    caption: [
+      "Choix du mode Manuel ou Terrain",
+      "Choosing Manual or Field mode"
+    ],
+    alt: [
+      "Écran de sélection présentant les deux modes de l’assistant AVAD.",
+      "Selection screen showing AVAD’s two assistant modes."
+    ],
+    step: [
+      "L’utilisateur choisit le mode adapté à sa question avant de commencer l’échange.",
+      "The user selects the mode that fits their question before starting the conversation."
+    ]
+  }
+,
+{
+  src: "images/avad/ecran_vocal.png",
+  caption: [
+    "Interaction vocale avec AVAD",
+    "Voice interaction with AVAD"
+  ],
+  alt: [
+    "Interface vocale d’AVAD avec la commande du microphone au centre de l’écran.",
+    "AVAD voice interface with the microphone control in the centre of the screen."
+  ],
+  step: [
+    "L’utilisateur peut poser sa question à voix haute depuis cet écran.",
+    "The user can ask a question aloud from this screen."
+  ]
+}
+],
+      auth: [
+  {
+    "src": "images/tgr/01-offres.png",
+    "caption": [
+      "Catalogue des stages",
+      "Internship openings"
+    ],
+    "alt": [
+      "Catalogue des stages — Un candidat sélectionne un sujet publié.",
+      "Internship openings — A candidate selects a published opening."
+    ],
+    "step": [
+      "Un candidat sélectionne un sujet publié.",
+      "A candidate selects a published opening."
+    ]
+  },
+  {
+    "src": "images/tgr/02-decision-service.png",
+    "caption": [
+      "Décision du chef de service",
+      "Service decision"
+    ],
+    "alt": [
+      "Décision du chef de service — La candidature acceptée passe à la confirmation de division.",
+      "Service decision — An accepted application moves on to division confirmation."
+    ],
+    "step": [
+      "La candidature acceptée passe à la confirmation de division.",
+      "An accepted application moves on to division confirmation."
+    ]
+  },
+  {
+    "src": "images/tgr/03-affectation.png",
+    "caption": [
+      "Accord et affectation",
+      "Approval and assignment"
+    ],
+    "alt": [
+      "Accord et affectation — Le chef de service affecte le candidat après confirmation, avec des dates et un superviseur.",
+      "Approval and assignment — Following confirmation, the service head assigns dates and a supervisor."
+    ],
+    "step": [
+      "Le chef de service affecte le candidat après confirmation, avec des dates et un superviseur.",
+      "Following confirmation, the service head assigns dates and a supervisor."
+    ]
+  },
+  {
+    "src": "images/tgr/04-validation-livrable.png",
+    "caption": [
+      "Validation du rapport",
+      "Report approval"
+    ],
+    "alt": [
+      "Validation du rapport — Le superviseur relit le livrable du stagiaire et enregistre sa validation.",
+      "Report approval — The supervisor reviews and approves the intern’s deliverable."
+    ],
+    "step": [
+      "Le superviseur relit le livrable du stagiaire et enregistre sa validation.",
+      "The supervisor reviews and approves the intern’s deliverable."
+    ]
+  },
+  {
+    "src": "images/tgr/05-attestation.png",
+    "caption": [
+      "Aperçu de l’attestation",
+      "Certificate preview"
+    ],
+    "alt": [
+      "Aperçu de l’attestation — L’administration prépare l’attestation depuis le dossier enregistré.",
+      "Certificate preview — An administrator prepares the certificate from the saved file."
+    ],
+    "step": [
+      "L’administration prépare l’attestation depuis le dossier enregistré.",
+      "An administrator prepares the certificate from the saved file."
+    ]
+  }
+]
+    };
+
+    const skillGroups = [
+      [["Programmation & données","Programming & data"],["Python","SQL","Pandas","NumPy"]],
+      [["Analyse & reporting","Analysis & reporting"],["Excel","Matplotlib","Seaborn"]],
+      [["Machine Learning","Machine learning"],["scikit-learn"]],
+      [["IA générative & recherche documentaire","Generative AI & document retrieval"],["RAG","LangChain","Mistral 7B","Ollama","Embeddings","FAISS","BM25","ChromaDB"]],
+      [["Automatisation & bases de données","Automation & databases"],["ETL","MySQL","PostgreSQL","Oracle 19c"]],
+      [["Développement applicatif","Application development"],["FastAPI","API REST","Java 17","Spring Boot","Angular","React"]],
+      [["Outils & méthodes","Tools & methods"],["Git","GitHub","Docker","Postman","Swagger","Scrum","Jira"]]
+    ];
+
+    const icons = {
+      "Python":["#ffda60",'<path fill="#4584b6" d="M5 4q0-3 5-3h4q3 0 3 3v4q0 3-3 3H9q-4 0-4 4H3q-3 0-3-4V8q0-3 3-3h7V4z"/><path fill="#ffd343" d="M19 20q0 3-5 3h-4q-3 0-3-3v-4q0-3 3-3h5q4 0 4-4h2q3 0 3 4v3q0 3-3 3h-7v1z"/>'],
+      "SQL":["#91cfff",'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/>'],
+      "Pandas":["#c4b8ff",'<path d="M4 5v12m5-15v7m0 5v7m6-18v8m0 5v6m5-15v12" stroke-width="3"/><path d="M9 10v3" stroke="#ffd151" stroke-width="3"/>'],
+      "NumPy":["#74caff",'<path d="m12 2 9 5-9 5-9-5zm-9 7 8 5v8l-8-5zm10 5 8-5v8l-8 5z"/>'],
+      "Excel":["#67db9d",'<path d="M10 3h11v18H10M12 8h7m-7 5h7m-7 4h7"/><path d="M2 6h10v13H2z" fill="#137c48"/><path d="m4 9 5 7m0-7-5 7" stroke="white"/>'],
+      "Power Query":["#aee780",'<path d="M2 4h20l-8 9v6l-4 2v-8z"/>'],
+      "Power BI":["#ffd54f",'<path d="M2 13h5v9H2zm7-5h5v14H9zm7-6h5v20h-5z" fill="currentColor"/>'],
+      "Matplotlib":["#9bd8ff",'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18m-12 4 5-9 4 5 3-5"/>'],
+      "Seaborn":["#91ceca",'<path d="M2 8q4-6 9 0t11 0M2 13q4-6 9 0t11 0M2 18q4-6 9 0t11 0"/>'],
+      "scikit-learn":["#ffba69",'<ellipse cx="8" cy="14" rx="6" ry="4" fill="#62b5c9"/><ellipse cx="16" cy="10" rx="7" ry="5" fill="#f5a33d"/>'],
+      "RAG":["#89dfc7",'<path d="M3 3h12v13H3zM6 7h6m-6 4h4m5 0h6v8h-4l-4 3v-6"/>'],
+      "LangChain":["#a7e5ce",'<path d="m10 14 4-4m-5 5-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m0 12a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2"/>'],
+      "Mistral 7B":["#ffa94d",'<path d="M2 21V3h4v5h4v4h4V8h4V3h4v18h-4V11h-4v5h-4v-5H6v10z" fill="currentColor"/>'],
+      "Ollama":["#e5edef",'<path d="m5 15 1-5V3q2-2 4 6l3-1 2-6q3 0 2 8l3 3v5l-3 3H9l-4-3zM9 13h1m5 0h1m-5 4q2 2 4 0"/>'],
+      "Embeddings":["#c5a9ff",'<path d="m4 18 5-13 11 9-16 4"/><circle cx="4" cy="18" r="2"/><circle cx="9" cy="5" r="2"/><circle cx="20" cy="14" r="2"/>'],
+      "FAISS":["#9bcfff",'<path d="M2 5h7M2 10h5M2 15h4"/><circle cx="15" cy="12" r="5"/><path d="m18 16 4 5"/>'],
+      "BM25":["#f8c587",'<path d="M3 5h18M3 11h13M3 17h7" stroke-width="3"/>'],
+      "ChromaDB":["#ffc955",'<circle cx="8" cy="15" r="6" fill="#fa704b"/><circle cx="12" cy="9" r="6" fill="#f6bf4c"/><circle cx="17" cy="15" r="6" fill="#739cff"/>'],
+      "ETL":["#84e2c5",'<path d="M2 4h6v6H2zM16 14h6v6h-6zM9 7h4v10h2"/>'],
+      "Power Automate":["#88b9ff",'<path d="m2 4 8 8-8 8h8l8-8-8-8z" fill="#548fff"/><path d="m13 4 8 8-8 8"/>'],
+      "MySQL":["#86d1ee",'<path d="M2 15q5-11 14-7l5-3-2 5 3 3-5-1q-5 1-8 7l1-5q-4 0-8 1z"/>'],
+      "PostgreSQL":["#96c9f1",'<path d="M4 12Q1 3 8 3l4 2 4-2q8 0 5 9l-3 5-3-2v5q-2 3-5 0v-6l-3 2zM7 9l2 1m6-1 2-1"/>'],
+      "Oracle 19c":["#ff9993",'<rect x="2" y="6" width="20" height="12" rx="6" stroke-width="3"/>'],
+      "FastAPI":["#6fe3c9",'<circle cx="12" cy="12" r="10" fill="#168e81"/><path d="m14 3-9 11h6l-2 7 10-12h-7z" fill="white"/>'],
+      "API REST":["#91cfff",'<path d="m7 6-5 6 5 6m10-12 5 6-5 6m-4-15-3 18"/>'],
+      "Java 17":["#ffb18d",'<path d="M4 13h13v3q-2 5-10 2zm13 0h3q3 3-3 5M3 21h16M9 10q-4-3 1-6m3 6q-2-2 2-6"/>'],
+      "Spring Boot":["#9be479",'<path d="M20 3Q8 4 4 12q-3 8 5 9 13 0 11-18zM3 22q9-8 14-15"/>'],
+      "Angular":["#ff91aa",'<path d="m12 2 10 4-2 12-8 5-8-5L2 6z" fill="#bd3053"/><path d="m7 17 5-11 5 11m-8-3h6" stroke="white"/>'],
+      "React":["#80e6ff",'<ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>'],
+      "Git":["#ff997f",'<path d="m12 1 11 11-11 11L1 12z" fill="#ed764e"/><path d="m7 6 9 9m-6-6v9" stroke="#15293b"/><g fill="#15293b"><circle cx="10" cy="9" r="2"/><circle cx="16" cy="15" r="2"/><circle cx="10" cy="18" r="2"/></g>'],
+      "GitHub":["#eef4fa",'<path d="M12 2a10 10 0 0 0-3 19.5v-2.8c-2.5.6-3.1-1.1-3.1-1.1-.4-1-1-1.3-1-1.3-.8-.6.1-.6.1-.6.9.1 1.4 1 1.4 1 .8 1.4 2.1 1 2.7.8.1-.6.3-1 .6-1.2-2.1-.3-4.3-1.1-4.3-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.4 9.4 0 0 1 5.2 0c2-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.7.7 1 1.6 1 2.7 0 3.8-2.2 4.6-4.3 4.9.4.3.7.9.7 1.8v3.4A10 10 0 0 0 12 2z" fill="currentColor"/>'],
+      "Docker":["#7ad3ff",'<path d="M2 13h15q3 0 4-3l2 2-3 2q-2 7-11 7-6 0-7-8z" fill="#39a7de"/><path d="M3 9h3v3H3zm4 0h3v3H7zm4 0h3v3h-3zM7 5h3v3H7zm4 0h3v3h-3z" fill="currentColor"/>'],
+      "Postman":["#ffad83",'<circle cx="12" cy="12" r="10" fill="#e97643"/><path d="m6 18 4-7 8-6-5 9z" stroke="white"/>'],
+      "Swagger":["#b6ed79",'<circle cx="12" cy="12" r="10"/><path d="M9 6H7v4l-2 2 2 2v4h2m6-12h2v4l2 2-2 2v4h-2"/>'],
+      "UML":["#e4b5ff",'<path d="M3 2h11v7H3zm7 13h11v7H10zM8 9v9h2M3 5h11m-4 13h11"/>'],
+      "Scrum":["#8de0c8",'<path d="M4 10a8 8 0 0 1 14-4l2 3m0-5v5h-5M20 14a8 8 0 0 1-14 4l-2-3m0 5v-5h5"/>'],
+      "Jira":["#82b5ff",'<path d="m12 1 10 10-10 12L2 13z" fill="#4285e6"/><path d="m12 8 4 4-4 5-4-4z" fill="#10283b"/>']
+    };
+
+    const $ = selector => document.querySelector(selector);
+    const $$ = selector => Array.from(document.querySelectorAll(selector));
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const navItems = {accueil:"home",apropos:"about",projets:"projects",competences:"skills",contact:"contact"};
+    let lang = "fr";
+    try { if (localStorage.getItem("oz-lang") === "en") lang = "en"; } catch {}
+
+    const pick = pair => pair?.[lang === "fr" ? 0 : 1]?.trim() || "";
+    const t = key => pick(copy[key]);
+    const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({
+      "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    }[c]));
+    const normalize = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+
+    let activeFilter = "all";
+    let currentProject = 0;
+    let filterTimer;
+    let observer;
+    let formState = "";
+    const modal = $("#modal");
+    const lightbox = $("#image-lightbox");
+    let disposeGallery = null;
+    const endpoint = /^https:\/\/formspree\.io\/f\/[a-z0-9]+\/?$/i.test(config.formspree)
+      ? config.formspree : "";
+
+    function cvButton() {
+      return `<a class="btn cv-btn" href="${escapeHTML(config.cv)}" target="_blank" rel="noopener">${t("cv")}</a>`;
+    }
+
+    function techIcon(name) {
+      const item = icons[name];
+      if (!item) return "";
+      return `<svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+        style="color:${item[0]}" fill="none" stroke="currentColor" stroke-width="1.45"
+        stroke-linecap="round" stroke-linejoin="round">${item[1]}</svg>`;
+    }
+
+    function tags(items, illustrated = false) {
+      return `<div class="tags">${items.map(name =>
+        `<span class="tag">${illustrated ? techIcon(name) : ""}${escapeHTML(name)}</span>`
+      ).join("")}</div>`;
+    }
+
+    function projectLinks(project) {
+      const links = [[project.repo,"GitHub"],[project.demo,lang === "fr" ? "Démo" : "Demo"]];
+      return links.filter(([url]) => /^https:\/\//i.test(url))
+        .map(([url,label]) => `<a class="btn" href="${escapeHTML(url)}">${label}</a>`).join("");
+    }
+
+    function initializePortrait() {
+      const frame = $("#portrait");
+      const source = config.photo.trim();
+      if (!source) return;
+      const photo = new Image();
+      photo.width = 285;
+      photo.height = 356;
+      photo.decoding = "async";
+      photo.alt = "Omar ZAHHAR";
+      photo.onload = () => {
+        frame.replaceChildren(photo);
+        frame.removeAttribute("aria-hidden");
+      };
+      photo.src = source;
+    }
+
+function projectCard(project, featured = false) {
+  const backgrounds = {
+    avad: {
+      image: "./images/avad/bandeau.png",
+      position: "30% center"
+    },
+    auth: {
+      image: "./images/tgr/bandeau.png",
+      position: "75% center"
+    },
+    retail: {
+      image: "./images/databricks/bandeau.png",
+      position: "center center"
+    }
+  };
+
+  const background = backgrounds[project.id];
+  const cardStyle = background
+    ? `style="
+        background-color: #071426;
+        background-image:
+          linear-gradient(
+            180deg,
+            rgba(7, 20, 38, 0.68) 0%,
+            rgba(7, 20, 38, 0.78) 55%,
+            rgba(7, 20, 38, 0.90) 100%
+          ),
+          url('${background.image}');
+        background-size: cover;
+        background-position: center, ${background.position};
+        background-repeat: no-repeat;
+      "`
+    : "";
+
+  return `<article class="card vertical" ${cardStyle}>
+    <p class="eyebrow">${escapeHTML(pick(project.status))}</p>
+    <h3>${escapeHTML(pick(project.title))}</h3>
+    <p class="muted">${escapeHTML(pick(project.intro))}</p>
+    ${tags(project.tags)}
+    ${featured && pick(project.outcome) ? `<p><strong>${t("result")} · </strong>${escapeHTML(pick(project.outcome))}</p>` : ""}
+    <div class="card-foot"><div class="row">
+      ${project.confidential
+  ? `<a class="btn" href="#timeline">
+       ${lang === "fr" ? "Voir mon expérience" : "View my experience"} →
+     </a>`
+  : `<button class="btn" type="button" data-study="${project.id}">
+       ${t("study")} →
+     </button>`}
+      ${projectLinks(project)}
+    </div><div class="actions">${cvButton()}</div></div>
+  </article>`;
+}
+    function renderAbout() {
+      $("#schools").innerHTML = education.map(item => `
+        <article class="card vertical">
+          <p class="eyebrow">${pick(item.date)}</p><h4>${pick(item.title)}</h4>
+          <p class="muted">${pick(item.body)}</p><div class="card-foot">${cvButton()}</div>
+        </article>`).join("");
+
+      const expanded = new Set($$("#timeline details[open]").map(el => el.dataset.job));
+      $("#timeline").innerHTML = jobs.map(job => `
+        <div class="event">
+          <span class="date">${pick(job.date)}</span><div>
+            <details class="card" data-job="${job.id}" ${expanded.has(job.id) ? "open" : ""}>
+              <summary>${pick(job.title)}</summary>
+              <div class="detail">
+                <ul>${job.details.map(line => `<li>${pick(line)}</li>`).join("")}</ul>
+                ${tags(job.tags)}
+              </div>
+            </details>
+            <div class="event-cv">${cvButton()}</div>
+          </div>
+        </div>`).join("");
+
+$("#certs").innerHTML = certifications.map(cert => {
+  const title = escapeHTML(cert.title);
+  const issuer = escapeHTML(cert.issuer);
+  const image = escapeHTML(cert.image);
+  const date = cert.date ? ` · ${escapeHTML(pick(cert.date))}` : "";
+
+  const openLabel = escapeHTML(
+    pick([
+      `Agrandir le certificat « ${cert.title} » (nouvel onglet)`,
+      `Open the full-size certificate for ${cert.title} (new tab)`
+    ])
+  );
+
+  const verifyLink = cert.verify
+    ? `<a class="cert-verify"
+          href="${escapeHTML(cert.verify)}"
+          target="_blank"
+          rel="noopener noreferrer">
+         ${pick(["Vérifier sur Coursera", "Verify on Coursera"])}
+       </a>`
+    : "";
+
+  return `
+    <article class="cert-card">
+      <a class="cert-preview"
+         href="${image}"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="${openLabel}">
+        <img src="${image}"
+             alt="${title} — ${issuer}"
+             loading="lazy"
+             decoding="async">
+      </a>
+
+      <div class="cert-content">
+        <h4>${title}</h4>
+        <p>${issuer}${date}</p>
+        ${verifyLink}
+      </div>
+    </article>`;
+}).join("");
+      $("#skills").innerHTML = skillGroups.map(([label,items]) => `
+        <article class="card skill-card"><h3>${pick(label)}</h3>${tags(items,true)}</article>`).join("");
+      $("#skills-cv").innerHTML = cvButton();
+    }
+
+    function filterProjects(animate = true) {
+      clearTimeout(filterTimer);
+      const query = normalize($("#search").value.trim());
+      const cards = $$("#grid > article");
+      const visible = projects.map(project => {
+        const searchable = [...project.title,...project.intro,project.stack,...project.tags].join(" ");
+        return (activeFilter === "all" || project.groups.includes(activeFilter))
+          && normalize(searchable).includes(query);
+      });
+      $$("[data-filter]").forEach(button => {
+        button.setAttribute("aria-pressed",String(button.dataset.filter === activeFilter));
+      });
+      cards.forEach((element,index) => {
+        element.classList.remove("leave");
+        if (animate && !reduced.matches && !visible[index] && !element.hidden) element.classList.add("leave");
+      });
+      function finish() {
+        cards.forEach((element,index) => {
+          const entering = element.hidden && visible[index];
+          element.hidden = !visible[index];
+          element.classList.remove("leave");
+          if (entering && !reduced.matches) {
+            element.classList.remove("enter");
+            void element.offsetWidth;
+            element.classList.add("enter");
+          }
+        });
+        const total = visible.filter(Boolean).length;
+        $("#count").textContent = total
+          ? `${total} ${lang === "fr" ? "projet" : "project"}${total > 1 ? "s" : ""}` : t("empty");
+      }
+      if (animate && !reduced.matches) filterTimer = setTimeout(finish,145);
+      else finish();
+    }
+
+    $("#filters").addEventListener("click", event => {
+      const button = event.target.closest("[data-filter]");
+      if (!button) return;
+      activeFilter = button.dataset.filter;
+      filterProjects();
+    });
+    $("#search").addEventListener("input", () => filterProjects());
+
+    /* ===== Galerie d'une étude de cas ===== */
+
+    function galleryMarkup(project) {
+      if (!galleries[project.id]?.length) return "";
+      return `<section class="case-part case-gallery" aria-labelledby="gallery-heading">
+        <h3 id="gallery-heading">${t("gallery")}</h3>
+        <div class="gallery-window">
+          <div class="gallery-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <button type="button" class="gallery-screen" aria-haspopup="dialog"></button>
+        </div>
+        <p class="gallery-caption"></p>
+        <div class="gallery-controls">
+          <div class="gallery-dots"></div>
+          <button type="button" class="gallery-control" data-gallery-prev aria-label="${t("imagePrev")}">←</button>
+          <button type="button" class="gallery-control" data-gallery-play></button>
+          <button type="button" class="gallery-control" data-gallery-next aria-label="${t("imageNext")}">→</button>
+        </div>
+        <div class="gallery-thumbs"></div>
+        ${project.id === "auth" ? `<small class="gallery-note">${t("galleryNote")}</small>` : ""}
+        <section class="case-part"><h3>${t("guided")}</h3><p class="gallery-demo-text"></p></section>
+      </section>`;
+    }
+
+    function mountGallery(project) {
+      const images = galleries[project.id];
+      const root = modal.querySelector(".case-gallery");
+      if (!root || !images?.length) return null;
+
+      const screen = root.querySelector(".gallery-screen");
+      const dots = root.querySelector(".gallery-dots");
+      const thumbs = root.querySelector(".gallery-thumbs");
+      const caption = root.querySelector(".gallery-caption");
+      const demo = root.querySelector(".gallery-demo-text");
+      const play = root.querySelector("[data-gallery-play]");
+      const enlarged = $("#lightbox-image");
+      const enlargedCaption = $("#lightbox-caption");
+      const previous = $("#lightbox-prev");
+      const next = $("#lightbox-next");
+      const closer = $("#lightbox-close");
+      const controller = new AbortController();
+      const failed = new Set();
+      const slides = [];
+      const fills = [];
+      let index = 0;
+      let elapsed = 0;
+      let lastTime = null;
+      let frame = 0;
+      let visible = false;
+      let hovering = false;
+      let userPaused = false;
+      let closeTimer = 0;
+      let ignoreClickUntil = 0;
+      let visibilityObserver;
+      let thumbObserver;
+      const duration = 4000;
+
+      function on(target, event, listener, options = {}) {
+        target.addEventListener(event,listener,{...options,signal:controller.signal});
+      }
+
+      function fallback(item) {
+        const node = document.createElement("span");
+        node.className = "gallery-fallback";
+        node.textContent = pick(item.caption);
+        return node;
+      }
+
+      function imageElement(item, priority = false) {
+        if (failed.has(item.src)) return fallback(item);
+        const img = new Image();
+        img.alt = pick(item.alt);
+        img.decoding = "async";
+        img.loading = priority ? "eager" : "lazy";
+        img.fetchPriority = priority ? "high" : "auto";
+        on(img,"error",() => {
+          failed.add(item.src);
+          img.replaceWith(fallback(item));
+        },{once:true});
+        img.src = item.src;
+        return img;
+      }
+
+      function paintProgress() {
+        const fraction = reduced.matches ? 1 : Math.min(1,elapsed / duration);
+        fills[index].style.transform = `scaleX(${fraction})`;
+        slides[index].style.setProperty("--gallery-zoom",reduced.matches ? 1 : 1 + .04 * fraction);
+      }
+
+      function syncPlayback() {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        lastTime = null;
+        play.hidden = reduced.matches || images.length < 2;
+        play.textContent = userPaused ? "▶" : "Ⅱ";
+        play.setAttribute("aria-label",t(userPaused ? "resume" : "pause"));
+        play.title = play.getAttribute("aria-label");
+        paintProgress();
+
+        if (visible && modal.open && !document.hidden && !lightbox.open &&
+            !hovering && !userPaused && !reduced.matches && images.length > 1) {
+          frame = requestAnimationFrame(tick);
+        }
+      }
+
+      function tick(now) {
+        if (lastTime !== null) elapsed += now - lastTime;
+        lastTime = now;
+        if (elapsed >= duration) {
+          select(index + 1);
+          return;
+        }
+        paintProgress();
+        frame = requestAnimationFrame(tick);
+      }
+
+      function updateLightbox() {
+        enlarged.replaceChildren(imageElement(images[index],true));
+        enlargedCaption.textContent = `${index + 1} / ${images.length} · ${pick(images[index].caption)}`;
+      }
+
+      function select(position) {
+        index = (position + images.length) % images.length;
+        elapsed = 0;
+        const item = images[index];
+        if (!slides[index].childElementCount) slides[index].append(imageElement(item,index === 0));
+
+        slides.forEach((slide,i) => {
+          slide.classList.toggle("is-active",i === index);
+          slide.setAttribute("aria-hidden",String(i !== index));
+          dots.children[i].setAttribute("aria-current",String(i === index));
+          thumbs.children[i].setAttribute("aria-current",String(i === index));
+          fills[i].style.transform = "scaleX(0)";
+        });
+        caption.textContent = pick(item.caption);
+        demo.textContent = `${index + 1}. ${pick(item.step)}`;
+        screen.setAttribute("aria-label",`${t("enlarge")} · ${pick(item.caption)}`);
+        for (const text of [caption,demo]) {
+          text.classList.remove("is-new");
+          void text.offsetWidth;
+          text.classList.add("is-new");
+        }
+        if (lightbox.open) updateLightbox();
+        syncPlayback();
+      }
+
+      thumbs.style.setProperty("--thumb-count",images.length);
+      for (const [i,item] of images.entries()) {
+        const slide = document.createElement("span");
+        slide.className = "gallery-slide";
+        screen.append(slide);
+        slides.push(slide);
+
+        const name = `${i + 1} / ${images.length} · ${pick(item.caption)}`;
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "gallery-dot";
+        dot.setAttribute("aria-label",name);
+        dot.innerHTML = '<span class="gallery-track"><span class="gallery-fill"></span></span>';
+        fills.push(dot.querySelector(".gallery-fill"));
+        on(dot,"click",() => select(i));
+        dots.append(dot);
+
+        const thumb = document.createElement("button");
+        thumb.type = "button";
+        thumb.className = "gallery-thumb";
+        thumb.setAttribute("aria-label",name);
+        thumb.title = pick(item.caption);
+        thumb.style.setProperty("--thumb-delay",`${i * 80}ms`);
+        on(thumb,"click",() => select(i));
+        thumbs.append(thumb);
+      }
+
+      // La grande image initiale part avant les requêtes des miniatures.
+      select(0);
+      images.forEach((item,i) => thumbs.children[i].append(imageElement(item)));
+
+      on(root.querySelector("[data-gallery-prev]"),"click",() => select(index - 1));
+      on(root.querySelector("[data-gallery-next]"),"click",() => select(index + 1));
+      on(play,"click",() => {
+        userPaused = !userPaused;
+        syncPlayback();
+      });
+      on(root,"pointerenter",event => {
+        if (event.pointerType === "mouse") { hovering = true; syncPlayback(); }
+      });
+      on(root,"pointerleave",event => {
+        if (event.pointerType === "mouse") { hovering = false; syncPlayback(); }
+      });
+      on(root,"pointerdown",event => {
+        if (event.pointerType !== "mouse" && !play.contains(event.target)) {
+          userPaused = true;
+          syncPlayback();
+        }
+      });
+
+      function bindSwipe(surface) {
+        let start = null;
+        on(surface,"pointerdown",event => {
+          if (event.pointerType === "mouse" || !event.isPrimary) return;
+          start = {id:event.pointerId,x:event.clientX,y:event.clientY};
+          surface.setPointerCapture(event.pointerId);
+        });
+        on(surface,"pointercancel",() => { start = null; });
+        on(surface,"pointerup",event => {
+          if (!start || event.pointerId !== start.id) return;
+          const dx = event.clientX - start.x;
+          const dy = event.clientY - start.y;
+          start = null;
+          if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy)) return;
+          ignoreClickUntil = performance.now() + 450;
+          select(index + (dx < 0 ? 1 : -1));
+        });
+      }
+      bindSwipe(screen);
+      bindSwipe(enlarged);
+
+      function arrowKey(event) {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        event.stopPropagation();
+        userPaused = true;
+        select(index + (event.key === "ArrowRight" ? 1 : -1));
+      }
+      on(root,"keydown",arrowKey);
+      on(lightbox,"keydown",arrowKey);
+      on(root,"focusin",event => {
+        if (event.target.matches(":focus-visible")) { userPaused = true; syncPlayback(); }
+      });
+
+      previous.setAttribute("aria-label",t("imagePrev"));
+      next.setAttribute("aria-label",t("imageNext"));
+      on(previous,"click",() => select(index - 1));
+      on(next,"click",() => select(index + 1));
+
+      function closeLightbox() {
+        if (!lightbox.open || lightbox.classList.contains("is-closing")) return;
+        if (reduced.matches) { lightbox.close(); return; }
+        lightbox.classList.add("is-closing");
+        closeTimer = setTimeout(() => lightbox.close(),160);
+      }
+
+      on(screen,"click",() => {
+        if (performance.now() < ignoreClickUntil || lightbox.open) return;
+        updateLightbox();
+        lightbox.showModal();
+        closer.focus({preventScroll:true});
+        syncPlayback();
+      });
+      on(closer,"click",closeLightbox);
+      on(lightbox,"click",event => { if (event.target === lightbox) closeLightbox(); });
+      on(lightbox,"cancel",event => { event.preventDefault(); closeLightbox(); });
+      on(lightbox,"close",() => {
+        if (lightbox.open) return;
+        clearTimeout(closeTimer);
+        lightbox.classList.remove("is-closing");
+        enlarged.replaceChildren();
+        if (modal.open) screen.focus({preventScroll:true});
+        hovering = matchMedia("(hover: hover)").matches && root.matches(":hover");
+        syncPlayback();
+      });
+
+      if ("IntersectionObserver" in window) {
+        visibilityObserver = new IntersectionObserver(entries => {
+          visible = entries[entries.length - 1].isIntersecting;
+          syncPlayback();
+        },{root:modal,threshold:0});
+        visibilityObserver.observe(screen);
+
+        thumbObserver = new IntersectionObserver(entries => {
+          if (!entries.some(entry => entry.isIntersecting)) return;
+          thumbs.classList.add("is-revealed");
+          thumbObserver.disconnect();
+        },{root:modal});
+        thumbObserver.observe(thumbs);
+      }
+
+      on(document,"visibilitychange",syncPlayback);
+      on(reduced,"change",syncPlayback);
+
+      return () => {
+        controller.abort();
+        visibilityObserver?.disconnect();
+        thumbObserver?.disconnect();
+        cancelAnimationFrame(frame);
+        clearTimeout(closeTimer);
+        if (lightbox.open) lightbox.close();
+        lightbox.classList.remove("is-closing");
+        enlarged.replaceChildren();
+      };
+    }
+
+    /* ===== Études de cas ===== */
+    function renderCase() {
+      disposeGallery?.();
+      disposeGallery = null;
+
+      const project = studies[currentProject];
+      const part = (key,html) => html ? `<section class="case-part"><h3>${t(key)}</h3>${html}</section>` : "";
+      const para = value => pick(value) ? `<p>${escapeHTML(pick(value))}</p>` : "";
+      const facts = [
+        [t("myRole"),pick(project.role)],[t("period"),pick(project.date)],
+        ["Stack",project.stack],[t("context"),pick(project.context)]
+      ].filter(([,value]) => value);
+
+      $("#case-status").textContent = pick(project.status);
+      $("#case-body").innerHTML = `
+        <h2 id="case-title">${escapeHTML(pick(project.title))}</h2>
+        <div class="facts">${facts.map(([key,value]) =>
+          `<div class="fact"><small>${escapeHTML(key)}</small>${escapeHTML(value)}</div>`
+        ).join("")}</div>
+        ${part("problem",para(project.problem))}
+        ${part("solution",para(project.solution))}
+        ${part("architecture",project.flow?.length && `<div class="row">${project.flow.map(node =>
+          `<span class="node">${escapeHTML(node)}</span>`).join("")}</div>`)}
+        ${part("contributions",project.contributions ? `<ul>${project.contributions.map(line =>
+          `<li>${escapeHTML(pick(line))}</li>`).join("")}</ul>` : para(project.work))}
+        ${part("result",para(project.outcome))}
+        ${part("metrics",project.metrics?.length && `<div class="facts">${project.metrics.map(([value,label]) =>
+          `<div class="fact"><strong data-metric>${escapeHTML(pick(value))}</strong><small>${escapeHTML(pick(label))}</small></div>`
+        ).join("")}</div>${project.note ? `<small class="muted">${escapeHTML(pick(project.note))}</small>` : ""}`)}
+        ${part("learning",para(project.learned))}
+        ${part("steps",project.steps && `<div class="avad-steps">${project.steps.map((step,i) =>
+          `<span class="node enter" style="--delay:${i * 90}ms">${i + 1}. ${escapeHTML(pick(step))}</span>`
+        ).join('<span aria-hidden="true">→</span>')}</div>`)}
+        ${part("limits",para(project.limits))}
+        ${galleryMarkup(project)}
+        ${part("links",projectLinks(project))}
+        <div class="actions">${cvButton()}</div>`;
+
+      if (project.id === "avad" && !reduced.matches) {
+        const counters = Array.from(modal.querySelectorAll("[data-metric]"),el => ({el,label:el.textContent}));
+        const start = performance.now();
+        function tick(now) {
+          if (!modal.open || !counters[0]?.el.isConnected) return;
+          const fraction = reduced.matches ? 1 : Math.min(1,(now-start)/480);
+          for (const {el,label} of counters) {
+            el.textContent = fraction === 1 ? label : label.replace(/\d+(?:[.,]\d+)?/g,n => {
+              const value = Number(n.replace(",",".")) * fraction;
+              return value.toFixed(/[.,]/.test(n) ? 1 : 0).replace(".",lang === "fr" ? "," : ".");
+            });
+          }
+          if (fraction < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+      modal.scrollTop = 0;
+      disposeGallery = mountGallery(project);
+    }
+
+    document.addEventListener("click",event => {
+      const button = event.target.closest("[data-study]");
+      if (!button) return;
+      currentProject = studies.findIndex(project => project.id === button.dataset.study);
+      if (currentProject < 0) return;
+      renderCase();
+      modal.showModal();
+      document.body.classList.add("modal-open");
+    });
+    $("#close").onclick = () => modal.close();
+    modal.addEventListener("click",event => { if (event.target === modal) modal.close(); });
+    modal.addEventListener("close",() => {
+      if (modal.open) return;
+      disposeGallery?.();
+      disposeGallery = null;
+      document.body.classList.remove("modal-open");
+    });
+
+    function moveCase(step) {
+      currentProject = (currentProject + step + studies.length) % studies.length;
+      renderCase();
+      $("#close").focus();
+    }
+    $("#prev").onclick = () => moveCase(-1);
+    $("#next").onclick = () => moveCase(1);
+
+    /* ===== Formulaire et email ===== */
+    function updateStatus() {
+      $("#send").textContent = endpoint ? t("send") : t("prepare");
+      $("#status").textContent = formState ? t(formState) : (endpoint ? "" : t("mailHint"));
+    }
+    if (endpoint) $("#form").action = endpoint;
+
+    $("#form").addEventListener("submit",async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      for (const id of ["sender","message"]) {
+        const field = document.getElementById(id);
+        field.setCustomValidity(field.value.trim() ? "" :
+          (lang === "fr" ? "Merci de remplir ce champ." : "Please fill in this field."));
+      }
+      if (!form.reportValidity()) return;
+      if (!endpoint) {
+        const name = $("#sender").value.trim();
+        const company = $("#company").value.trim();
+        const subject = `${lang === "fr" ? "Contact portfolio" : "Portfolio enquiry"} · ${name}`;
+        const body = `${$("#message").value.trim()}\n\n${name}\n${$("#email").value.trim()}${company ? "\n"+company : ""}`;
+        formState = "draft";
+        updateStatus();
+        location.href = `mailto:${config.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        return;
+      }
+      if ($("#send").disabled) return;
+      $("#send").disabled = true;
+      formState = "pending";
+      updateStatus();
+      try {
+        const response = await fetch(endpoint,{
+          method:"POST",body:new FormData(form),headers:{Accept:"application/json"}
+        });
+        if (!response.ok) throw new Error("delivery");
+        form.reset();
+        formState = "done";
+      } catch {
+        formState = "error";
+      } finally {
+        $("#send").disabled = false;
+        updateStatus();
+      }
+    });
+    $("#form").addEventListener("input",event => {
+      if (event.target.setCustomValidity) event.target.setCustomValidity("");
+      if (formState !== "pending") { formState = ""; updateStatus(); }
+    });
+
+    /* ===== Menu, progression et animations ===== */
+    function setMenu(open) {
+      $("#nav").classList.toggle("open",open);
+      $("#burger").setAttribute("aria-expanded",String(open));
+    }
+    $("#burger").onclick = () => setMenu(!$("#nav").classList.contains("open"));
+    $("#nav").onclick = () => setMenu(false);
+    document.addEventListener("keydown",event => {
+      if (event.key === "Escape" && !lightbox.open && $("#nav").classList.contains("open")) {
+        setMenu(false);
+        $("#burger").focus();
+      }
+    });
+
+    function updateScroll() {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const fraction = max > 0 ? Math.min(1,Math.max(0,scrollY/max)) : 0;
+      $("#progress").style.transform = `scaleX(${fraction})`;
+      $("header").classList.toggle("scrolled",scrollY > 10);
+      $("#top").hidden = scrollY < innerHeight*.65;
+
+      let active = "accueil";
+      $$("main > section").forEach(section => {
+        if (section.getBoundingClientRect().top <= Math.min(210,innerHeight*.35)) active = section.id;
+      });
+      if (max > 0 && scrollY >= max-2) active = "contact";
+      $$("#nav a").forEach(link => {
+        if (link.hash === "#"+active) link.setAttribute("aria-current","location");
+        else link.removeAttribute("aria-current");
+      });
+
+      const timeline = $("#timeline");
+      const box = timeline.getBoundingClientRect();
+      const cutoff = innerHeight*.73;
+      timeline.style.setProperty("--fill",Math.min(1,Math.max(0,(cutoff-box.top)/Math.max(1,box.height))));
+      $$(".event").forEach(el => el.classList.toggle("reached",el.getBoundingClientRect().top <= cutoff));
+    }
+
+    let scheduled = false;
+    function scheduleScroll() {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(() => { scheduled = false; updateScroll(); });
+    }
+    addEventListener("scroll",scheduleScroll,{passive:true});
+    addEventListener("resize",scheduleScroll);
+    document.addEventListener("toggle",scheduleScroll,true);
+
+    function observeCards() {
+      observer?.disconnect();
+      if (reduced.matches || !("IntersectionObserver" in window)) return;
+      observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const el = entry.target;
+          observer.unobserve(el);
+          el.classList.add("enter");
+          const counter = el.querySelector("[data-number]");
+          if (!counter) continue;
+          const target = Number(counter.dataset.number);
+          const start = performance.now();
+          function tick(now) {
+            if (!counter.isConnected) return;
+            const fraction = reduced.matches ? 1 : Math.min(1,(now-start)/480);
+            counter.textContent = String(Math.round(target*fraction));
+            if (fraction < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        }
+      },{threshold:.08});
+      $$(".card").forEach((el,index) => {
+        el.style.setProperty("--delay",`${index % 3 * 35}ms`);
+        observer.observe(el);
+      });
+    }
+
+    function render() {
+      document.documentElement.lang = lang;
+      $$("[data-i]").forEach(el => el.textContent = t(el.dataset.i));
+      $("#language").textContent = lang === "fr" ? "EN" : "FR";
+      $("#language").setAttribute("aria-label",lang === "fr" ? "Switch to English" : "Passer en français");
+      $("#top").setAttribute("aria-label",t("top"));
+
+      const navigation = Object.entries(navItems).map(([id,key]) =>
+        `<a href="#${id}">${t(key)}</a>`).join("");
+      $("#nav").innerHTML = $("#footnav").innerHTML = navigation;
+
+      const stats = [
+        [jobs.length,["Stages en informatique","Technical internships"]],
+        [certifications.length,["Certifications","Certifications"]],
+        [education.length,["Étapes de formation","Education milestones"]]
+      ];
+      $("#stats").innerHTML = stats.map(([n,label]) =>
+        `<div class="card stat"><strong data-number="${n}">${n}</strong><span>${pick(label)}</span></div>`
+      ).join("");
+    const internshipIds = ["avad", "auth", "loyalty"];
+
+$("#featured").innerHTML = internshipIds
+  .map(id => projects.find(project => project.id === id))
+  .filter(Boolean)
+  .map(project => projectCard(project, true))
+  .join("");
+
+      renderAbout();
+      $("#filters").setAttribute("aria-label",t("filter"));
+      $("#filters").innerHTML = ["all","gen","data","back","vision"].map(key =>
+        `<button type="button" class="btn" data-filter="${key}" aria-pressed="${key === activeFilter}">${t(key)}</button>`
+      ).join("");
+      $("#grid").innerHTML = projects.map(project => projectCard(project)).join("");
+      filterProjects(false);
+
+      $$("[data-cv]").forEach(link => link.href = config.cv);
+      $$("[data-email]").forEach(link => {
+        link.href = "mailto:"+config.email;
+        link.textContent = config.email;
+      });
+      $$("[data-mail]").forEach(link => link.href = "mailto:"+config.email);
+      $$("[data-linkedin]").forEach(link => link.href = config.linkedin);
+      $$("[data-github]").forEach(link => link.href = config.github);
+
+      updateStatus();
+      if (modal.open) renderCase();
+      observeCards();
+      updateScroll();
+    }
+
+    $("#language").onclick = () => {
+      lang = lang === "fr" ? "en" : "fr";
+      try { localStorage.setItem("oz-lang",lang); } catch {}
+      render();
+    };
+
+    initializePortrait();
+    render();
+  </script>
+</body>
+</html>
